@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS attribute_definition (
  id BIGINT PRIMARY KEY AUTO_INCREMENT, code VARCHAR(32) NOT NULL UNIQUE, name VARCHAR(80) NOT NULL,
  unit VARCHAR(20) NOT NULL DEFAULT '',sort_order INT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB;
+-- Complete role-to-attribute mapping table: composite key, non-negative base value and cascading parent FKs.
 CREATE TABLE IF NOT EXISTS role_attribute (
  role_id BIGINT NOT NULL, attribute_id BIGINT NOT NULL, base_value DECIMAL(13,4) NOT NULL DEFAULT 0,
  PRIMARY KEY(role_id,attribute_id), CHECK (base_value>=0),
